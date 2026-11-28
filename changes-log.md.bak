@@ -1,0 +1,42 @@
+# سجل التغييرات
+
+التاريخ: 2026-11-27
+
+## Task 1 — تطبيق override للنطق
+
+- **أنشئ** `pronunciation_overrides.json` في جذر المشروع، وفيه مدخل واحد للمصطلح `الأوليات`:
+  - `en_say`: `بروتوزوا`
+  - `en_voice`: `ar-EG-SalmaNeural`
+  - `ar_say` و`def_say`: فارغان (يُستخدم النص الحالي).
+- **عُدّل** `tools/gen_audio.py`:
+  - تحميل `pronunciation_overrides.json` وتطبيق `*_say` / `*_voice` على `edge_tts.Communicate` (الحقول الناقصة أو الفارغة تعني السلوك القديم تمامًا).
+  - إضافة الرايتين `--only-overrides` و`--backup`.
+  - نسخ كل MP3 إلى `audio_backup/` قبل الكتابة فوقه عند استخدام `--backup`.
+  - إعادة توليد ملفات المصطلح التي لها override حتى لو كانت موجودة (قوة التوليد).
+  - إصلاح ترميز stdout/stderr إلى UTF-8 حتى تظهر أسماء الملفات العربية في الطباعة.
+  - **النسخ الاحتياطية للسكربت نفسه:** `tools/gen_audio.py.bak` و`tools/gen_audio.py.bak1`.
+- **نُفّذ** الأمر: `python tools/gen_audio.py --only-overrides --backup`
+  - النتيجة: 412 مصطلحًا، override واحد، 3 ملفات مختارة، 3 مولّدة، 0 فاشلة.
+  - الملفات المولّدة: `audio/term-en-الأوليات.mp3`، `audio/term-الأوليات.mp3`، `audio/term-def-الأوليات.mp3`.
+  - النسخ الاحتياطية: `audio_backup/term-en-الأوليات.bak1.mp3`، `audio_backup/term-الأوليات.bak1.mp3`، `audio_backup/term-def-الأوليات.bak1.mp3`.
+- **لم يُعدّل** `app.js`؛ أسماء الملفات والـ slugs لم تتغير.
+- ملاحظة بيئة (خارج المشروع): ثُبّت Python 3.12 و`edge-tts` لتشغيل الأداة.
+
+## Task 2 — مقترحات الإملاء (تقرير فقط)
+
+- **أنشئ** `fixes-proposed.md`: 19 صفًا، لكل منها السطر والنص الحالي وسياق سطرين والمقترح والسبب، مع كل مواضع ورود النص في `content.js`.
+- `content.js` **لم يُعدّل**؛ لا تُطبّق المقترحات إلا بعد موافقتك.
+
+## Task 3 — الكلمات المفردة الغامضة (تقرير فقط)
+
+- **أنشئ** `ambiguous-words.md`: 80 كلمة تظهر داخل مصطلحين مختلفين بمعنيين مختلفين، مع المصطلح المُختار حاليًا وبقية المرشحين، واقتراح قاعدة أكثر أمانًا.
+- `app.js` **لم يُعدّل**.
+
+## Task 4 — الأسماء اللاتينية في صوت الوحدة (تقرير فقط)
+
+- **أنشئ** `unit-latin-blocks.md`: 28 بلوكًا و35 اسمًا لاتينيًا، مع `unit id` ورقم البلوك ومسار `audio/<unit>-<block>.mp3` والسطر ومقتطف النص.
+- **لم تُولّد أي ملفات صوت جديدة.**
+
+## ملفات لم تُمس
+
+`app.js`، `content.js`، `demo.html`، `index.html`، `codes.js`، `style.css`، `service-worker.js`، `terms-report.md`، `promo.html`.

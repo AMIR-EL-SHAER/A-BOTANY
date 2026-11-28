@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Generate missing term audio files with edge-tts.
+
+Run from the book folder:  python tools/gen_audio.py
+Install first:             pip install edge-tts
+
+Creates, for each unique Arabic term:
+  audio/term-en-{slug}.mp3     English term   (en-US-AriaNeural)
+  audio/term-{slug}.mp3        Arabic term    (ar-EG-SalmaNeural)
+  audio/term-def-{slug}.mp3    Arabic meaning (ar-EG-SalmaNeural)
+Existing non-empty files are skipped; failed files are retried; 5 run in parallel.
+"""
+
+import asyncio
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content.js"
+AUDIO = ROOT / "audio"
+EN_VOICE = "en-US-AriaNeural"
+AR_VOICE = "ar-EG-SalmaNeural"
+PARALLEL = 5
+RETRIES = 3
+
+TERM_RE = re.compile(
+    r'\{\s*ar:\s*"((?:\\.|[^"\\])*)"\s*,\s*en:\s*"((?:\\.|[^"\\])*)"\s*,\s*def:\s*"((?:\\.|[^"\\])*)"',
+    re.S,
+)
+
+
+def unescape(raw):
+    try:
+        return json.loads('"' + raw + '"')
+    except Exception:
+        return raw.replace('\\"', '"').replace("\\'", "'")
+
+
+def slug(s):
+    s = re.sub(r"\s+", "_", str(s).strip())
+    return re.sub(r'[\\/:*?"<>|]', "", s)
+
+
+def load_terms():
+    text = CONTENT.read_text(encoding="utf-8")
+    terms, seen = [], set()
+    for ar, en, de in TERM_RE.findall(text):
+        ar, en, de = unescape(ar), unescape(en), unescape(de)
+        key = slug(ar)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        terms.append((key, ar, en, de))
+    return terms
+
+
+def targets(terms):
+    jobs = []
+    for key, ar, en, de in terms:
+        jobs.append((f"term-en-{key}.mp3", en, EN_VOICE))
+        jobs.append((f"term-{key}.mp3", ar, AR_VOICE))
+        jobs.append((f"term-def-{key}.mp3", de, AR_VOICE))
+    return jobs
+
+
+async def make_one(name, text, voice, sem, stats):
+    if not text.strip():
+        return
+    path = AUDIO / name
+    if path.exists() and path.stat().st_size > 0:
+        stats["skip"] += 1
+        return
+    async with sem:
+        if path.exists() and path.stat().st_size > 0:
+            stats["skip"] += 1
+            return
+        for attempt in range(1, RETRIES + 1):
+            try:
+                await edge_tts.Communicate(text, voice).save(str(path))
+                if path.exists() and path.stat().st_size > 0:
+                    stats["made"] += 1
+                    return
+                raise RuntimeError("empty output")
+            except Exception as exc:
+                if attempt == RETRIES:
+                    stats["failed"] += 1
+                    stats["errors"].append(f"{name}: {exc}")
+                else:
+                    await asyncio.sleep(0.5 * attempt)
+
+
+async def run(jobs):
+    sem = asyncio.Semaphore(PARALLEL)
+    stats = {"made": 0, "skip": 0, "failed": 0, "errors": []}
+    await asyncio.gather(*(make_one(n, t, v, sem, stats) for n, t, v in jobs))
+    return stats
+
+
+def main():
+    if edge_tts is None:
+        sys.exit("edge-tts is missing. Install it with: pip install edge-tts")
+    terms = load_terms()
+    if not terms:
+        sys.exit("No terms found in content.js")
+    AUDIO.mkdir(parents=True, exist_ok=True)
+    jobs = targets(terms)
+    stats = asyncio.run(run(jobs))
+    print(f"terms: {len(terms)} | files: {len(jobs)} | generated: {stats['made']} | skipped: {stats['skip']} | failed: {stats['failed']}")
+    for err in stats["errors"][:5]:
+        print("  " + err)
+
+
+if __name__ == "__main__":
+    main()
