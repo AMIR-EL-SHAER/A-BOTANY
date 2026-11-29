@@ -1659,7 +1659,7 @@ function viewLogin() {
   $('#view').innerHTML = `
   <div class="login-wrap">
     <div class="login-card">
-      <div class="login-logo neon-z"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="34" font-size="32" font-weight="900" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif">Z</text></svg></div>
+      <div class="login-logo neon-z"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="34" font-size="32" font-weight="900" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif">B</text></svg></div>
       <h1>A-BOTANY</h1>
       <div class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="muted">سجّل بياناتك للدخول إلى الكتاب التفاعلي</p>
