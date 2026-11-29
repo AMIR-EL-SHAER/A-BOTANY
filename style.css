@@ -630,3 +630,5 @@ html,body{max-width:100%;overflow-x:hidden}
   .brand h1{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+.essay-toggle summary{cursor:pointer;color:var(--accent,#00f0ff);font-weight:600;margin-top:8px}.essay-toggle .essay-answer{margin-top:8px;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.04)}
