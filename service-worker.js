@@ -1,4 +1,4 @@
-const CACHE = 'abotany-v2';
+const CACHE = 'abotany-v3';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
     './', './index.html', './demo.html', './app.js', './content.js', './codes.js', './style.css', './manifest.json'

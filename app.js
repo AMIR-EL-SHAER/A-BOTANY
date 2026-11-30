@@ -716,7 +716,7 @@ function renderBlock(b, i) {
   else if (b.t === 'def') inner = `<div class="def"><b>${esc(b.ar)}</b>${b.en ? ` <span lang="en" dir="ltr" class="en small">${esc(b.en)}</span>` : ''}<br>${esc(b.x)}</div>`;
   else if (b.t === 'ul') inner = `<ul>${(b.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   else if (b.t === 'table') inner = `<div class="table-wrap"><table><thead><tr>${(b.head || []).map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${(b.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  else if (b.t === 'img') inner = `<figure style="margin:14px 0"><img src="${esc(b.src)}" alt="${esc(b.cap || '')}" style="width:100%;border-radius:14px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">${esc(b.cap || '')}</figcaption></figure>`;
+  else if (b.t === 'img') inner = `<figure style="margin:14px 0"><img src="${esc(b.src)}" alt="${esc(b.cap || '')}" style="width:100%;border-radius:14px;border:1px solid var(--line)" onerror="this.closest('figure').style.display='none'"><figcaption class="small muted" style="margin-top:6px">${esc(b.cap || '')}</figcaption></figure>`;
   return `<div class="blk" data-i="${i}">${inner}</div>`;
 }
 
