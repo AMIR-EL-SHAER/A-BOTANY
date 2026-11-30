@@ -166,7 +166,6 @@ wordVotes.forEach((votes, w) => {
 
 /* أسماء شائعة تفتح نفس ملفات المصطلح الموجودة بدون ملفات صوت جديدة */
 const TERM_ALIASES = {
-  'علم الحيوان': 'علم الحيوان الزراعي',
   'البيولوجيا': 'علم الحياة',
   'علم البيولوجي': 'علم الحياة',
   'البيولوجي': 'علم الحياة'
@@ -467,7 +466,7 @@ function viewHome() {
   $('#view').innerHTML = `
   <section class="hero">
     <div class="hero-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2>مقرر الحيوان العام</h2>
+    <h2>مقرر أساسيات النبات الزراعي</h2>
     ${!TRIAL && currentUserName() ? `<p class="muted" style="margin:0 0 8px">مرحباً، <b>${esc(currentUserName())}</b></p>` : ''}
     <p>كتاب تفاعلي شامل: شرح مختصر ومركّز، قراءة صوتية احترافية، مصطلحات، بطاقات مراجعة، واختبارات على كل جزئية — كلية الزراعة، جامعة دمياط.${TRIAL ? ' النسخة التجريبية تفتح اليوم الأول كامل.' : ''}</p>
     <div class="hero-meta">
@@ -922,7 +921,7 @@ function viewPastExams() {
   $('#view').innerHTML = `
   <div class="reader">
     <h1>امتحانات جامعة دمياط</h1>
-    <p class="muted">نماذج من امتحانات الحيوان العام (٢٠١٦–٢٠٢٥) من مستودع امتحانات جامعة دمياط — MCQ وصح/غلط، تصحيح فوري مع شرح.</p>
+    <p class="muted">نماذج تدريبية على مقرر أساسيات النبات الزراعي (٢٠١٦–٢٠٢٥) — MCQ وصح/غلط وأسئلة مقالية، تصحيح فوري مع شرح.</p>
     <div class="grid g2" style="margin-top:18px">
       ${PAST_EXAMS.map(ex => {
         const sc = state.pastQuiz[ex.id];
@@ -1189,7 +1188,7 @@ function viewPractical() {
   $('#view').innerHTML = `
   <div class="reader">
     <h1>الجزء العملي</h1>
-    <p class="muted">أهم ما يُسأل عنه في العملي: الأدوات، الأنسجة، الشرائح، وأجزاء الحيوانات. راجع الصور والملصقات.</p>
+    <p class="muted">أهم ما يُسأل عنه في العملي: الأدوات، الأنسجة، الشرائح، وأجزاء البذور والجذور والسوق والأوراق. راجع الصور والملصقات.</p>
     <div class="grid" style="gap:10px;margin-top:18px">
       ${practicalUnits.map(id => unitRow(UNITS[id])).join('')}
     </div>
