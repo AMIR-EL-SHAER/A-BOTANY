@@ -1,4 +1,4 @@
-const CACHE = 'abotany-v3';
+﻿const CACHE = 'abotany-v4';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([
     './', './index.html', './demo.html', './app.js', './content.js', './codes.js', './style.css', './manifest.json'
@@ -27,3 +27,4 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request).then(c => c || caches.match('./index.html')))
   );
 });
+

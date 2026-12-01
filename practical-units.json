@@ -1,0 +1,178 @@
+[
+  {
+    "id": "p01",
+    "title": "تركيب البذور وإنباتها (عملي)",
+    "images": [
+      "seeds_p01.png",
+      "seeds_p02.png",
+      "seeds_p03.png",
+      "seeds_p04.png",
+      "seeds_p05.png",
+      "seeds_p06.png",
+      "seeds_p07.png",
+      "seeds_p08.png",
+      "seeds_p09.png",
+      "seeds_p10.png",
+      "seeds_p11.png",
+      "seeds_p12.png",
+      "seeds_p13.png",
+      "seeds_p14.png",
+      "seeds_p15.png",
+      "seeds_p16.png",
+      "seeds_p17.png"
+    ]
+  },
+  {
+    "id": "p02",
+    "title": "التركيب الخارجي للجذور وتحوراتها (عملي)",
+    "images": [
+      "roots_p02.png",
+      "roots_p03.png",
+      "roots_p04.png",
+      "roots_p05.png",
+      "roots_p06.png",
+      "roots_p07.png",
+      "roots_p08.png",
+      "roots_p09.png",
+      "roots_p10.png",
+      "roots_p11.png",
+      "roots_p12.png",
+      "roots_p13.png",
+      "roots_p14.png",
+      "roots_p15.png",
+      "roots_p16.png",
+      "roots_p17.png",
+      "roots_p18.png",
+      "roots_p19.png",
+      "roots_p20.png"
+    ]
+  },
+  {
+    "id": "p03",
+    "title": "التركيب الخارجي للساق وتحوراتها (عملي)",
+    "images": [
+      "stem_morph_p01.png",
+      "stem_morph_p02.png",
+      "stem_morph_p03.png",
+      "stem_morph_p04.png",
+      "stem_morph_p05.png",
+      "stem_morph_p06.png",
+      "stem_morph_p07.png",
+      "stem_morph_p08.png",
+      "stem_morph_p09.png",
+      "stem_morph_p10.png",
+      "stem_morph_p11.png",
+      "stem_morph_p12.png",
+      "stem_morph_p13.png",
+      "stem_morph_p14.png",
+      "stem_morph_p15.png",
+      "stem_morph_p16.png",
+      "stem_morph_p17.png",
+      "stem_morph_p18.png",
+      "stem_morph_p19.png",
+      "stem_morph_p20.png",
+      "stem_morph_p21.png",
+      "stem_morph_p22.png",
+      "buds_branch_p01.png",
+      "buds_branch_p02.png",
+      "buds_branch_p03.png",
+      "buds_branch_p04.png",
+      "buds_branch_p05.png",
+      "buds_branch_p06.png",
+      "buds_branch_p07.png",
+      "buds_branch_p08.png",
+      "buds_branch_p09.png",
+      "buds_branch_p10.png",
+      "buds_branch_p11.png",
+      "buds_branch_p12.png"
+    ]
+  },
+  {
+    "id": "p04",
+    "title": "التركيب الخارجي للأوراق وتحوراتها (عملي)",
+    "images": [
+      "p27_0.png",
+      "t42_0.png",
+      "t44_0.png",
+      "t46_0.png",
+      "t50_5.png"
+    ]
+  },
+  {
+    "id": "p05",
+    "title": "إرشادات المعمل والميكروسكوب (عملي)",
+    "images": [
+      "t32_0.png",
+      "m12_0.webp"
+    ]
+  },
+  {
+    "id": "p06",
+    "title": "الخلية النباتية (عملي)",
+    "images": [
+      "cell_p01.png",
+      "cell_p02.png",
+      "cell_p03.png",
+      "cell_p04.png",
+      "cell_p05.png",
+      "cell_p06.png",
+      "cell_p07.png",
+      "cell_p08.png",
+      "cell_p09.png",
+      "cell_p10.png",
+      "cell_p11.png",
+      "cell_p12.png",
+      "cell_p13.png",
+      "cell_p14.png",
+      "cell_p15.png",
+      "cell_p16.png",
+      "cell_p17.png",
+      "cell_p18.png",
+      "cell_p19.png",
+      "cell_p20.png",
+      "cell_p21.png"
+    ]
+  },
+  {
+    "id": "p07",
+    "title": "الأنسجة النباتية والحزم الوعائية (عملي)",
+    "images": [
+      "t55_0.png",
+      "t55_1.png",
+      "t56_0.png",
+      "t56_1.png"
+    ]
+  },
+  {
+    "id": "p08",
+    "title": "التركيب الداخلي للجذور (عملي)",
+    "images": [
+      "root_anat_image1.png",
+      "root_anat_image2.jpeg",
+      "root_anat_image3.jpg",
+      "root_anat_image4.jpg",
+      "root_anat_image5.jpg"
+    ]
+  },
+  {
+    "id": "p09",
+    "title": "التركيب الداخلي للساق (عملي)",
+    "images": [
+      "stem_cs_p01.png",
+      "stem_cs_p02.png",
+      "stem_cs_p03.png",
+      "stem_cs_p04.png"
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "التركيب الداخلي للأوراق وعلاقة البيئة (عملي)",
+    "images": [
+      "t100_0.png",
+      "t101_1.png",
+      "t103_1.png",
+      "t104_1.png",
+      "t105_0.png"
+    ]
+  }
+]
