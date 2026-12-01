@@ -686,6 +686,8 @@ function viewUnit(id) {
     ${(u.quiz && u.quiz.length) ? `
       <h3 style="margin:28px 0 10px">اختبر نفسك</h3>
       <div id="unitQuiz">${renderQuestions(u.quiz, 'uq_' + id)}</div>
+      ${(u.open && u.open.length) ? `<h3 style="margin:22px 0 10px">أسئلة مقالية (نموذج إجابة)</h3>
+      ${u.open.map((o,i)=>`<div class="q-card"><div class="q-head"><div class="q-num">${i+1}</div><div class="q-text">${esc(o.q)}</div></div><details class="essay-toggle"><summary>إظهار نموذج الإجابة</summary><div class="essay-answer"><b>نموذج إجابة:</b> ${esc(o.a)}</div></details></div>`).join('')}` : ''}
       <div class="q-actions">
         <button class="btn" id="checkQuiz">صحّح الإجابات</button>
         <button class="btn outline" id="resetQuiz">إعادة</button>
